@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-13
+
+A fix for pages blocked by bot detection. One behaviour change, limited to servers that set `CAMOUFOX_MCP_NETWORK_SANDBOX=1`.
+
+### Changed
+
+- `CAMOUFOX_MCP_NETWORK_SANDBOX=1` now also turns off Playwright's WebSocket routing (#51). Routing replaces the page's `WebSocket` constructor with a script-visible mock, which gets pages blocked by bot detection such as Akamai Bot Manager. With a declared sandbox the server keeps the native constructor and checks each socket as the browser reports it: a socket to a private address is no longer stopped by the server, the tool call that observes it fails, and no page state is returned. **Deployments that already set this variable lose server-side prevention of private WebSockets and rely on their egress controls for it.** Without the variable nothing changes.
+
+### Added
+
+- `camoufox_status.networkSecurity.webSocketGuard` reports `route` or `observe`. A startup log line says when sockets are only observed. See `docs/server-policy.md`.
+
+## [2.7.4] - 2026-12-13
+
+Security update. No behaviour changes.
+
+### Security
+
+- `cross-spawn` 7.0.6 -> 7.1.2 (runtime, via `@modelcontextprotocol/sdk`). Fixes critical Windows command and argument injection when spawning batch files or non-plain command names (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). The server does not spawn processes through this path, but the vulnerable version shipped in installs.
+- `minimatch` 11.0.9 -> 11.0.13 (low, GHSA-3924-r96c-gp9w).
+
+### Changed
+
+- Dev dependencies: `@types/node` 26.6.12, `eslint` 10.17.0, `typescript-eslint` 8.75.0, `rimraf` 6.1.5. Other transitive dependencies refreshed within their existing ranges.
+- CI: `actions/setup-node` v7.2.0, `actions/setup-python` v7.1.0, `softprops/action-gh-release` v3.0.5.
+- The browser stack pins (`playwright-core` 1.59.0, `camoufox-js` 0.12.0, `camoufox` 0.5.9) and TypeScript 6 are unchanged.
+
 ## [2.7.3] - 2026-11-23
 
 ### Changed
