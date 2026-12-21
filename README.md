@@ -108,8 +108,19 @@ hermes mcp list
 hermes mcp test camoufox
 ```
 
+<<<<<<< HEAD
 First `browse` on a fresh machine needs the browser binary once (~780MB); if a call
 reports it is missing, run `npx -y camoufox-js@0.10.2 fetch` and retry (do not omit the `@0.10.2` version pin).
+=======
+First `browse` on a fresh machine needs the browser binary once; download and storage
+requirements vary by platform and build. If a call
+reports it is missing, run the pinned fetch script and retry: `npm run fetch:camoufox`
+(repo checkout). npx installs can use
+`npx --yes --package camoufox-mcp-server@2.8.1 camoufox-mcp-fetch`.
+Global installs of 2.6.0 provide `camoufox-mcp-fetch` and `camoufox-mcp-doctor`.
+Do not use `camoufox-js fetch`: its release selection can install a build that
+bypasses page WebSocket interception.
+>>>>>>> upstream/main
 
 Restart Hermes from a separate terminal after changing MCP config. Hermes namespaces MCP
 tools as `mcp_camoufox_<tool>` (single underscore, e.g. `mcp_camoufox_browse`,
